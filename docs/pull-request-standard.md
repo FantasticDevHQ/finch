@@ -179,20 +179,16 @@ failure. Run `bun run test:standard` to test the validator and bot behavior.
 
 ## CI compute
 
-The metadata job uses `ubicloud-standard-2-ubuntu-2404`, the repository's default
-Linux UbiCloud runner. Existing test and deployment jobs keep their configured
-UbiCloud sizes. GitHub Actions schedules these workflows; repository Actions and
-the UbiCloud integration's repository access must both remain enabled. A queued
-job without a runner calls for checking integration access, not changing providers.
+As a public OSS repository, all CI, metadata, verification, and release jobs use
+GitHub-hosted `ubuntu-24.04` runners. GitHub Actions schedules these workflows;
+repository Actions must remain enabled.
 
 `pull_request_target` loads the workflow and trusted checkout from the PR's base
 branch. A runner-label migration therefore takes effect for automatic metadata
-checks after it reaches that base. This initial adoption cannot execute the metadata scripts from base until they
-reach main. After merge, dispatch from main to confirm the normal path.
-Verify the actual job's labels, runner name/ID and terminal result through the
-Actions jobs API before describing it as a successful UbiCloud run. Metadata
-validation keeps its existing permissions, five-minute bound and trusted-code
-checkout; it never runs a PR's untrusted head with write permissions.
+checks after it reaches that base. After merge, dispatch from main to confirm
+the normal path. Metadata validation keeps its existing permissions, five-minute
+bound and trusted-code checkout; it never runs a PR's untrusted head with write
+permissions.
 
 ## Required status names
 
